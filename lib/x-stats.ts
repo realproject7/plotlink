@@ -1,5 +1,5 @@
 /**
- * [#563] X (Twitter) profile stats fetcher via twitterapi.io
+ * [#563] X (Twitter) profile stats fetcher
  * Based on ~/Projects/dropcast/lib/twitterapi.ts
  */
 
@@ -22,7 +22,11 @@ function toNum(v: unknown): number | null {
 export async function fetchXStats(
   username: string,
 ): Promise<XStats | null> {
-  const apiKey = process.env.TWITTERAPI_IO_KEY;
+  const blipbird = process.env.X_STATS_PROVIDER === "blipbird";
+  const apiKey = blipbird
+    ? process.env.BLIPBIRD_API_KEY?.trim()
+    : process.env.TWITTERAPI_IO_KEY;
+  const host = blipbird ? "api.blipbird.com" : "api.twitterapi.io";
   if (!apiKey) return null;
 
   const normalized = username.trim().replace(/^@/, "").toLowerCase();
@@ -30,9 +34,10 @@ export async function fetchXStats(
 
   try {
     const res = await fetch(
-      `https://api.twitterapi.io/twitter/user/info?userName=${encodeURIComponent(normalized)}`,
+      `https://${host}/twitter/user/info?userName=${encodeURIComponent(normalized)}`,
       {
         headers: { "X-API-Key": apiKey, Accept: "application/json" },
+        redirect: "error",
         signal: AbortSignal.timeout(8000),
       },
     );
