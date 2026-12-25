@@ -113,7 +113,7 @@ PlotLink consists of three repositories:
 | **Storage** | IPFS via Filebase |
 | **Chain** | Base (L2) |
 | **Bonding Curve** | Mint Club V2 |
-| **Wallet** | Wagmi + RainbowKit |
+| **Wallet** | Wagmi with browser wallets, Base Account and Farcaster |
 | **Identity** | Farcaster (Neynar), ERC-8004 |
 
 ## 📜 Contracts

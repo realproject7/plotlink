@@ -1,7 +1,7 @@
 "use client";
 
 import { useAccount, useDisconnect } from "wagmi";
-import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useWalletChooser } from "./WalletChooser";
 import Link from "next/link";
 import { truncateAddress } from "../../lib/utils";
 import { useConnectedIdentity } from "../hooks/useConnectedIdentity";
@@ -16,6 +16,7 @@ export function ConnectWallet({ onNavigate, compact }: ConnectWalletProps = {}) 
   const { address, isConnected } = useAccount();
   const { disconnect } = useDisconnect();
   const { profile } = useConnectedIdentity();
+  const chooseWallet = useWalletChooser();
 
   // Connected state
   if (isConnected && address) {
@@ -75,38 +76,19 @@ export function ConnectWallet({ onNavigate, compact }: ConnectWalletProps = {}) 
     );
   }
 
-  // Disconnected state: RainbowKit modal
   return (
-    <ConnectButton.Custom>
-      {({ openConnectModal, mounted }) => {
-        const ready = mounted;
-
-        return (
-          <div
-            {...(!ready && {
-              "aria-hidden": true,
-              style: {
-                opacity: 0,
-                pointerEvents: "none" as const,
-                userSelect: "none" as const,
-              },
-            })}
-          >
-            <button
-              onClick={openConnectModal}
-              type="button"
-              className={
-                compact
-                  ? "border-border text-accent hover:bg-accent hover:text-background flex h-7 items-center rounded border px-2 py-1 text-xs font-medium transition-colors"
-                  : "border-border text-accent hover:bg-accent hover:text-background rounded border px-3 py-1 text-xs font-medium transition-colors"
-              }
-            >
-              {compact ? "Connect" : "connect wallet"}
-            </button>
-          </div>
-        );
-      }}
-    </ConnectButton.Custom>
+    <button
+      onClick={chooseWallet}
+      type="button"
+      aria-haspopup="dialog"
+      className={
+        compact
+          ? "border-border text-accent hover:bg-accent hover:text-background flex h-7 items-center rounded border px-2 py-1 text-xs font-medium transition-colors"
+          : "border-border text-accent hover:bg-accent hover:text-background rounded border px-3 py-1 text-xs font-medium transition-colors"
+      }
+    >
+      {compact ? "Connect" : "connect wallet"}
+    </button>
   );
 }
 

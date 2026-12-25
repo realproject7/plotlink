@@ -45,7 +45,7 @@ test.describe("Navigation", () => {
 
     // Filter browser-level network errors (not app-level JS errors).
     // "Failed to load resource" is emitted by the browser for HTTP 4xx/5xx
-    // on external fetches (e.g. WalletConnect/RainbowKit metadata).
+    // on external fetches.
     const realErrors = errors.filter(
       (e) =>
         !e.includes("Failed to fetch") &&

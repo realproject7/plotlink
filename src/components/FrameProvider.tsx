@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useAccount, useConnect } from "wagmi";
+import { WalletChooser } from "./WalletChooser";
 import { detectPlatform } from "../../lib/farcaster-detect";
 import type { Platform } from "../hooks/usePlatformDetection";
 
@@ -12,7 +13,8 @@ interface FrameProviderProps {
 export function FrameProvider({ children }: FrameProviderProps) {
   const [isReady, setIsReady] = useState(false);
   const [platform, setPlatform] = useState<Platform>("web");
-  const { connect, connectors } = useConnect();
+  const connection = useConnect();
+  const { connect, connectors } = connection;
   const { isConnected } = useAccount();
   const connectAttempted = useRef(false);
 
@@ -65,5 +67,9 @@ export function FrameProvider({ children }: FrameProviderProps) {
     );
   }
 
-  return <>{children}</>;
+  return (
+    <WalletChooser platform={platform} connection={connection} connected={isConnected}>
+      {children}
+    </WalletChooser>
+  );
 }
